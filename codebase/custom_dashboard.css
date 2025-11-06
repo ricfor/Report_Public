@@ -1,0 +1,136 @@
+.autorefresh-enabling {
+    background-color: #2f2f2f !important;
+    border-bottom: 1px solid #a5abb1;
+    padding: 5px 15px;
+    color: white; 
+    font-size: 0.9em;
+}
+
+/* Contenitore generale per la dashboard con sfondo grigio scuro */
+.highcharts-dashboards-wrapper {
+    background-color: #2f2f2f !important;
+    padding: 0 2px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: 80% !important;
+    overflow-y: auto !important; /* scroll se il contenuto eccede */
+}
+
+
+/* KPI Rows */
+#kpi-wrapper-1, #kpi-wrapper-2 {
+    margin-bottom: 2px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* KPI Cell Styling */
+#kpi-wrapper-1 .highcharts-dashboards-cell, #kpi-wrapper-2 .highcharts-dashboards-cell {
+    flex: 1 !important;
+    margin: 4px !important;
+    border-radius: 10px !important;
+    padding: 4px !important;
+    color: white !important;
+    font-size: 1.2em !important;
+    text-align: center !important;
+    font-weight: bold !important;
+    /* height: 150px !important;  <-- da rimuovere */
+    min-height: 70px !important; /* un minimo ma non fisso */
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+}
+
+
+
+.highcharts-dashboards-component-kpi {
+    background-color: transparent !important; /* Forza lo sfondo trasparente */
+    padding: 0 !important; /* Mantiene il padding a zero */
+    margin: 0 !important; /* Rimuove il margine */
+    border: none !important; /* Rimuove il bordo */
+    height: auto !important; /* Mantiene l'altezza dinamica */
+    box-shadow: none !important; /* Elimina qualsiasi ombra */
+    outline: none !important; /* Rimuove eventuali bordi esterni */
+}
+
+
+/* Grafici accostati e adattabili */
+#dashboard-col-0, #dashboard-col-1 {
+    flex: 1 !important;
+    margin: 2px !important;
+    height: 180px !important;
+    /*height: 250px !important;*/
+    /*height: auto !important;*/
+    box-sizing: border-box !important;
+    min-width: calc(50% - 20px) !important;
+}
+
+/* CELLA Grafico posizionato sotto */
+#dashboard-col-2 {
+    flex: 1 !important;
+    margin: 2px !important;
+    height: 200px !important;
+    /*height: 250px !important;*/
+    /*height: auto !important;*/
+    box-sizing: border-box !important;
+}
+
+
+/* Grafici a barre accostati e adattabili */
+#dashb-barchart-c0, #dashb-barchart-c1 {
+    flex: 1 !important;
+    margin: 2px !important;
+    /*height: 180px !important;*/
+    height: 400px !important;
+    
+    /*height: calc(60% - 20px) !important;*/
+    box-sizing: border-box !important;
+    min-width: calc(50% - 20px) !important;
+}
+
+
+
+
+
+
+
+/* Sfondo vivace per CELLE KPI */
+#kpi-cell-1 { background-color: #4CAF50 !important; }
+#kpi-cell-2 { background-color: #00BCD4 !important; }
+#kpi-cell-3 { background-color: #FF9800 !important; }
+#kpi-cell-4 { background-color: #FFEB3B !important; }
+#kpi-cell-5 { background-color: #F44336 !important; }
+#kpi-cell-6 { background-color: #2196F3 !important; }
+#kpi-cell-7 { background-color: #9E9E9E !important; }
+#kpi-cell-8 { background-color: #9E449E !important; }
+
+/* Rendere i grafici e KPI responsivi */
+@media screen and (max-width: 1200px) {
+    #dashboard-col-0, #dashboard-col-1, #dashboard-col-2 {
+        height: auto !important;
+    }
+    #dashboard-col-0, #dashboard-col-1 {
+        min-width: calc(50% - 10px) !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #kpi-wrapper-1 .highcharts-dashboards-cell, 
+    #kpi-wrapper-2 .highcharts-dashboards-cell {
+        font-size: 1em !important;
+        padding: 15px !important;
+        height: 120px !important;
+    }
+
+    #dashboard-col-0, #dashboard-col-1, #dashboard-col-2 {
+        height: auto !important;
+        min-width: 100% !important;
+    }
+}

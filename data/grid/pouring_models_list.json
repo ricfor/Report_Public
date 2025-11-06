@@ -1,0 +1,8 @@
+{ 
+"columns": [ "modelcode", "modeldescription" ], 
+"hidden": [ false, false ], "headers": [ "", "" ], 
+"widths": [ "100", "100" ], 
+"aligns": [ "center", "center" ], 
+"types": [ "ro", "ro" ], 
+"sortings": [ "str", "str" ] 
+}

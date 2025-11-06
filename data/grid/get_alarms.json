@@ -1,0 +1,10 @@
+{ 
+"columns": [ "UniID", "dateON","Location",  "EvDescCol_translated", "EvDescCol_en" ], 
+"hidden": [ false, false,false, false, false ], 
+"headers": [ "", "","#select_filter", "", "", "" ], 
+"widths": [ "150", "150","200", "350", "350" ], 
+"aligns": [ "left", "center", "center", "left" , "left" ], 
+"types": [ "ro", "ro", "ro","ro", "ro" ], 
+"sortings": [ "str", "str","str", "str", "str" ] 
+}
+

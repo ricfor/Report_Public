@@ -1,0 +1,69 @@
+[
+  {
+    "id": "dashboard",
+    "icon": "fa-solid fa-grip",
+    "items": []
+  },
+
+  {
+    "id": "pouring",
+    "icon": "fa-solid fa-vial",
+    "items": [
+      {"id": "pouring_detail", "icon": "fa-solid  fa-list-ul"},
+      {"id": "pouring_lot_detail", "icon": "fa-solid fa-bars-staggered" },
+      {"id": "pouring_summary", "icon": "fa-solid fa-rectangle-list"},
+      {"id": "pouring_inoc_linechart","icon": "fa-solid fa-chart-line","requireExtraParam":true},
+      {"id": "pouring_prod_linechart","icon": "fa-solid fa-chart-line","requireExtraParam":true}
+    ]
+  },
+  {
+    "id": "dosage",
+    "icon": "fa-solid fa-syringe",
+    "items": [
+      {"id": "dosage_alloys_detail", "icon": "fa-solid  fa-list-ul"},
+      {"id": "dosage_alloys_barchart"  ,"icon": "fa-solid fa-chart-simple"}
+    ]
+  },
+  {
+    "id": "furnace",
+    "icon": "fa-solid fa-fire",
+    "items": [
+      {"id": "furnace_detail", "icon": "fa-solid  fa-list-ul"},
+      {"id": "furnace_linechart","icon": "fa-solid fa-chart-line"}
+    ]
+  },
+   {
+    "id": "transport",
+    "icon": "fa-solid fa-van-shuttle",
+    "items": [
+      {"id": "transport_detail", "icon": "fa-solid  fa-list-ul"},
+      {"id": "transport_linechart","icon": "fa-solid fa-chart-line"}
+    ]
+  },
+  {
+    "id": "get_archive_models",
+    "icon": "fa-solid fa-box",
+    "items": []
+  },
+  {
+    "id": "get_alarms",
+    "icon": "fa-solid fa-box",
+    "items": []
+  },
+  {
+    "id": "about",
+    "icon": "fa-solid fa-circle-info",
+    "items": []
+  },
+  {
+    "id": "help",
+    "icon": "fa-solid fa-question-circle",
+    "items": []
+  },
+  {
+    "id": "table_configurator",
+    "icon": "fa-solid fa-cog",
+    "items": []
+  }
+]
+

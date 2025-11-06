@@ -1,0 +1,97 @@
+{
+  "columns": [
+    "start_moulding_date",
+    "end_moulding_date",
+    "start_pouring_date",
+    "end_pouring_date",
+    "pouring_time_avg",
+    "iron_capacity_avg",
+    "inocdose_sum",
+    "modelweight_sum",
+    "pouring_irontemperaturepyro_avg",
+    "cadence",
+    "record_count"
+  ],
+  "hidden": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "headers": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "widths": [
+    "100",
+    "100",
+    "100",
+    "100",
+    "100",
+    "100",
+    "100",
+    "100",
+    "100",
+    "100",
+    "100"
+  ],
+  "aligns": [
+    "center",
+    "center",
+    "center",
+    "center",
+    "center",
+    "center",
+    "center",
+    "center",
+    "center",
+    "center",
+    "center"
+  ],
+  "types": [
+    "ro",
+    "ro",
+    "ro",
+    "ro",
+    "ro",
+    "ro",
+    "ro",
+    "ro",
+    "ro",
+    "ro",
+    "ro"
+  ],
+  "sortings": [
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str",
+    "str"
+  ]
+}
+
+
+
+

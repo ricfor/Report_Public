@@ -1,0 +1,12 @@
+
+{ 
+"chart_type": "bar", 
+"columns": ["Categoria",  "Serie_2_Y" ], 
+"min": [ null, null ], 
+"max": [ null,  null], 
+"ltype": [ null,  "spline" ], 
+"ltwidth": [ 0,  1 ], 
+"dashStyle": [ null,   "Solid" ], 
+"color": [ null,  "#0000FF" ], 
+"yAxis": [ null,  0 ] 
+}

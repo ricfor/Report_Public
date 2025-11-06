@@ -1,0 +1,17 @@
+# Esempio di file gitignore
+# Cartelle temporanee
+/vendor/
+/node_modules/
+/tmp/
+/cache/
+
+# File di configurazione locali
+.env
+
+# File di backup o di editor
+*.bak
+*.tmp
+
+# File del server
+.idea/
+.vscode/

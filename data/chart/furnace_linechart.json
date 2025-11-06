@@ -1,0 +1,14 @@
+
+{
+      "chart_type": "linear",
+      "columns": ["record_index","Serie_1","Serie_2"],
+      "min": [null,null,null],
+      "max": [null,null,null],
+      "ltype": [null,"spline","spline"],
+      "ltwidth": [0,1,2],
+      "dashStyle": [null,"Solid","Solid"],
+      "color": [null,"#0000FF","#FF0000"],
+      "yAxis":[null,0,1]
+}
+
+

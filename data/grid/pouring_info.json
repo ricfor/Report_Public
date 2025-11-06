@@ -1,0 +1,9 @@
+{ 
+  "columns": [ "field_name", "field_value" ], 
+  "hidden": [ false, false ], 
+  "headers": [ "", "" ], 
+  "widths": [ "100", "100" ], 
+  "aligns": [ "center", "center" ], 
+  "types": [ "ro", "ro" ], 
+  "sortings": [ "str", "str" ] 
+}

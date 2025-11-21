@@ -94,14 +94,22 @@ function extractLang(translations = {}, lang = "en") {
     for (const section in translations) {
         result[section] = {};
         for (const key in translations[section]) {
-            result[section][key] =
+            let value =
                 translations[section][key][lang] ||      // lingua richiesta
                 translations[section][key]["en"] ||      // fallback in inglese
                 key;                                     // se non c'è proprio nulla
+
+            if (value === ".") { // Se il valore è "." → stringa vuota
+                value = "";
+            }
+
+            result[section][key] = value;
         }
     }
     return result;
 }
+
+
 
 // Creo l’oggetto globale T usando la lingua di default
 const T = extractLang(TRANSLATIONS, DEFAULT_LANG);
@@ -114,8 +122,7 @@ Debug.log("[functions.js] T:", T);
 
 async function initLayout() {
     
-
-    const page_title = T['layout']['titolo applicazione'];
+    const page_title = T?.layout?.['titolo applicazione'] || 'layout > titolo applicazione';
     
     // Layout principale
     layout = new dhtmlXLayoutObject({
@@ -134,8 +141,7 @@ async function initLayout() {
     */
 
     mainCell.fixSize(true, true); // larghezza fissa, altezza fissa
-    mainCell.attachStatusBar().setText( T['layout']['designed by']);
-
+    mainCell.attachStatusBar().setText( T?.layout?.['designed by'] || 'layout > designed by' );
 
     // MENU
     const menuData = await buildMenu(); // qui aspetto il risultato
@@ -165,7 +171,7 @@ async function initLayout() {
         if (id === "about") {
             Swal.fire({
                 title: 'About',
-                html: T['layout']['string history'],
+                html: T['layout']['string history'] ,
                 icon: 'info',
                 confirmButtonText: 'Ok'
             });
@@ -198,7 +204,7 @@ async function initLayout() {
                 if(stored_procedure){ // Se l'utente ha inserito un valore valido
 
                     try {
-                        const res = await fetch("data/tables_configurator.php", {
+                        const res = await fetch("data/table_configurator.php", {
                             method: "POST",
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({ spName: stored_procedure})
@@ -225,6 +231,103 @@ async function initLayout() {
                 }
             return; // esco senza cambiare currentMenuId
         }
+
+
+
+
+
+
+        if (id === "table_creation") {
+            Debug.log("[functions.js] table_creation" ); 
+
+            async function creaTabelle() {
+
+                const result = await Swal.fire({
+                    title: 'Creazione Tabelle',
+                    html: `
+                    <input id="dbName" class="swal2-input" placeholder="Nome database">
+                    <select id="reportType" class="swal2-select">
+                        <option value="" disabled selected>Seleziona il tipo di report</option>
+                        <option value="dosage">Dosaggio</option>
+                        <option value="pouring">Colata</option>
+                        <option value="transport">Trasporto</option>
+                    </select>`,
+                    focusConfirm: false,
+                    showCancelButton: true,
+                    confirmButtonText: 'Conferma',
+                    cancelButtonText: 'Annulla',
+                    preConfirm: () => {
+                    const dbName = document.getElementById('dbName').value.trim();
+                    const reportType = document.getElementById('reportType').value;
+
+                    if (!dbName) {
+                        Swal.showValidationMessage('Inserisci il nome del database');
+                        return false;
+                    }
+                    if (!reportType) {
+                        Swal.showValidationMessage('Seleziona il tipo di report');
+                        return false;
+                    }
+
+                    return { dbName, reportType };
+                    }
+                });
+
+                if (result.isConfirmed) {
+                    //Swal.fire({icon: 'success',title: 'Dati confermati', html: `<b>Database:</b> ${result.value.dbName}<br> <b>Tipo report:</b> ${result.value.reportType}` });
+                    const connParams = CONFIG.connParams[CONFIG.dbType];
+                    console.log("Database config:", connParams.database);
+
+                    if (result.value.dbName !== connParams.database) {
+                        Swal.fire('Errore', 'Il nome del database inserito non coincide con le impostazioni di config.json', 'error');
+                        return;
+                    }
+
+                    try {
+                        const res = await fetch("data/table_creation.php", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ dbName: result.value.dbName, reportType: result.value.reportType })
+                        });
+
+                        const result_1 = await res.json();
+                        console.log("[functions.js] table_creation result:", result_1);
+
+                        if (result_1.error) {
+                            Swal.fire('Errore', result_1.script + '<br>' + result_1.error[0].message, 'error');
+                        } else {
+                            Swal.fire({
+                                title: 'Creazione tabelle sql : ' + result.value.reportType,
+                                html: `<pre>${JSON.stringify(result_1, null, 2)}</pre>`,
+
+                                 html: `<pre 
+                                        style="font-size: 9px; text-align: left; background-color: #f5f5f5; padding: 10px;">
+                                        ${JSON.stringify(result_1, null, 2)}
+                                        </pre>`,
+                                icon: 'success',
+                                width: '80%',
+                                showConfirmButton: false,   // 🔹 Nasconde il pulsante OK
+                                showCloseButton: true,      // 🔹 Mostra la X in alto a destra
+                                allowOutsideClick: true,    // 🔹 Permette di chiudere cliccando fuori (opzionale)
+                            });
+                        }
+
+                    } catch (e) {
+                        Swal.fire('Errore', 'Problema esecuzione tables_creation function', 'error');
+                        console.error(e);
+                    }
+                }// end if (result.isConfirmed)
+            }
+
+
+        // 🔹 QUI: chiama la funzione, altrimenti non parte
+            creaTabelle();
+            return; // esco senza cambiare currentMenuId
+        }
+
+
+
+
 
 
         if (id.toLowerCase().includes("_summary")) { // Controllo se menuId contiene "summary" (case-insensitive)
@@ -291,13 +394,13 @@ async function initLayout() {
 
 
         // Label
-        toolbar.addText( "startDate_label", 0, T["layout"]["inizio"]);
+        toolbar.addText( "startDate_label", 0, T?.layout ?.["inizio"] || 'layout > inizio');
         toolbar.addInput("startDate", 1, "", 150);
         calendars["startDate"] = new dhtmlXCalendarObject(toolbar.getInput("startDate"));
         calendars["startDate"].loadUserLanguage(DEFAULT_LANG);// Lingua
         calendars["startDate"].setDateFormat(datePickerFormat);// Formato data
        
-        toolbar.addText( "endDate_label", 2, T["layout"]["fine"]);
+        toolbar.addText( "endDate_label", 2, T?.layout ?.["fine"] || 'layout > fine');
         toolbar.addInput("endDate", 3, "", 150);
         calendars["endDate"] = new dhtmlXCalendarObject(toolbar.getInput("endDate"));
         calendars["endDate"].loadUserLanguage(DEFAULT_LANG);// Lingua
@@ -363,18 +466,18 @@ async function initLayout() {
     ///});
 
         // PULSANTE DI SUBMIT PER LE DATE
-        toolbar.addButton("submitBtn",4,`<i class="fa fa-filter"></i> ${T["layout"]["applica filtro"]}`,"");
+        toolbar.addButton("submitBtn",4,`<i class="fa fa-filter"></i> ${T?.layout?.["applica filtro"] || 'layout > applica filtro'}`,"");
 
         // PULSANTI PER AGGIUNGERE RECORD E PER IMPORTARE CSV
-        toolbar.addButton("addnewRecord",null, `<i class="fa fa-plus-circle"></i> ${T["layout"]["addnewRecord"]}`, "");
+        toolbar.addButton("addnewRecord",null, `<i class="fa fa-plus-circle"></i> ${T?.layout?.["addnewRecord"] || 'layout > addnewRecord'}`, "");
 
-        toolbar.addButton("importCSV",null,`<i class="fa fa-file-csv"></i> ${T["layout"]["importCSV"]}`, "");
+        toolbar.addButton("importCSV",null,`<i class="fa fa-file-csv"></i> ${T?.layout?.["importCSV"] || 'layout > importCSV'}`, "");
 
         // Spacer
         toolbar.addSpacer("importCSV");
 
         // PULSANTE PER ESPORTARE CSV 
-        toolbar.addButton("exportCSV", null, `<i class="fa fa-file-export"></i> ${T["layout"]["exportCSV"]}`, "");
+        toolbar.addButton("exportCSV", null, `<i class="fa fa-file-export"></i> ${T?.layout?.["exportCSV"] || 'layout > exportCSV'}`, "");
 
         // Check iniziale
         updateToolbarButtonVisibility();
@@ -563,11 +666,11 @@ window.loadContent = async function (cell, menuId, params) {
             ? (T["menu"][parentId]).toUpperCase()
             : "";
 
-        // Titolo corrente (fallback all'id se manca la traduzione)
-        let title = T["menu"][currentMenuId];
+        // Titolo corrente (fallback all'id se manca la traduzione){
+        let title =  T?.menu?.[currentMenuId] || `menu > ${currentMenuId}`;
         console.log ("MENU ID FOR TITLE: "+currentMenuId );
         if (currentMenuId.toLowerCase().includes("dashboard")) {
-            title = T["menu"]["dashboard"];
+            title = T?.menu?.["dashboard"] || `menu > dashboard`;
         }
 
 
@@ -684,7 +787,7 @@ async function buildMenu() {
         }
 
         // testo tradotto (se manca, fallback all'id)
-        const text = T["menu"][id];
+        const text = T?.menu?.[id] || `menu > ${id}`;
 
         // Se c'è un'icona la aggiungo
         const iconHtml = entry.icon ? `<i class="${entry.icon}"></i> ` : "";
@@ -699,7 +802,7 @@ async function buildMenu() {
         // sottovoci
         if (entry.items && entry.items.length > 0) {
             entry.items.forEach(sub => {
-                const subText = T["menu"][sub.id];
+                const subText = T?.menu?.[sub.id] || `menu > ${sub.id}`;
                 const subIconHtml = sub.icon ? `<i class="${sub.icon}"></i> ` : "";
                 menuParentMap[sub.id] = id; //Aggiungo mapping dei parent delle sotto voci
 
@@ -1012,8 +1115,8 @@ function translateGridColumns(menuId, colIds, lang = "it") {
 
     // 🔹 fn_image
     async function handleFnImage(params) {
-        const subpath = params.rowId.substring(0, 6);
-        const imageUrl = `BMP/${subpath}/${params.rowId}.jpg`;
+        //const subpath = params.rowId.substring(0, 6);
+        const imageUrl = `${params.subpath}/${params.rowId}.jpg`;
 
         Debug.debug("[DEBUG URL] " + APP_BASE_URL + "/" + imageUrl);
 
@@ -1158,14 +1261,14 @@ async function openAlarmList(par,options = {}) {
 
         if (result && result.rows && result.rows.length > 0) {
             let outputTable = `
-                <div style="max-height:400px; overflow-y:auto;">
-                    <table style="width:95%; border-collapse:collapse; font-size:14px; border:1px solid #ccc;">`;
+                <div style="max-height:600px; overflow-y:auto;">
+                    <table style="width:95%; border-collapse:collapse; font-size:12px; border:1px solid #ccc;">`;
 
             // Aggiungi header se showHeaders è true
             if (options.showHeaders) {
                 outputTable += `<thead><tr>`;
                 columns.forEach(function(columnName) {
-                    outputTable += `<th style="padding:8px; border:1px solid #ccc; text-align:left; background-color:#f5f5f5; font-weight:bold;">${T[menuId][columnName]}</th>`;
+                    outputTable += `<th style="padding:5px; border:1px solid #ccc; text-align:left; background-color:#f5f5f5; font-weight:bold;">${T[menuId][columnName]}</th>`;
                 });
                 outputTable += `</tr></thead>`;
             }
@@ -1190,13 +1293,11 @@ async function openAlarmList(par,options = {}) {
 
 
 
-
-
         // Step 4: Mostro con SweetAlert
         Swal.fire({
             title: T['message']['active_alarm_list'],
             html: content,
-            width: "600px",
+            width: "800px",
             //confirmButtonText: T['message']['close']
             showConfirmButton: false,
             showCloseButton: true,
@@ -1405,7 +1506,7 @@ async function openSubTable(menuId, params, options = {}) {
         }
 
         // Costruzione titolo personalizzato
-        let titleHtml = `<span style="font-size:22px;">${T['menu'][menuId]}</span>`;
+        let titleHtml = `<span style="font-size:22px;">${T['menu'][menuId] || menuId}</span>`;
         if (options.showRecordId && options.recordid) {
             titleHtml += ` <span style="font-size:18px; font-weight:normal;">(id: ${options.recordid})</span>`;
         }
@@ -1455,7 +1556,7 @@ async function openSubGrid(menuId, params, options = {}) {
         }
 
         // Costruzione titolo personalizzato
-        let titleHtml = `<span style="font-size:22px;">${T['menu'][menuId]}</span>`;
+        let titleHtml = `<span style="font-size:22px;">${T['menu'][menuId] || menuId}</span>`;
         if (options.showRecordId && options.recordid) {
             titleHtml += ` <span style="font-size:18px; font-weight:normal;">(id: ${options.recordid})</span>`;
         }
@@ -1710,13 +1811,22 @@ async function loadLineChart(cell, menuId, params) {
 
     // 3. Trasformazione dati
     let ChartData = {};
-    columns.forEach((col, idx) => {
+    /*columns.forEach((col, idx) => {
       if (idx > 0) {
         ChartData[col] = dbData.rows.map(r => [
           parseInt(r.data[0]),            // timestamp
           parseFloat(r.data[idx]) || 0    // valore
         ]);
       }
+    });*/
+
+    columns.forEach((col, idx) => {
+    if (idx > 0) {
+        ChartData[col] = dbData.rows.map((r, i) => [
+        i + 1,                             // X → da 1 in avanti
+        parseFloat(r.data[idx]) || 0       // valore Y
+        ]);
+    }
     });
 
     // 4. Configurazione Highcharts
@@ -1728,6 +1838,7 @@ async function loadLineChart(cell, menuId, params) {
         chartTitle += " ( mod: "+ selModel.value + " - " + selModel.text + ") "; 
     }
 
+    //============   CONFIGURAZIONE GRAFICO ===============================
     let cfg = {
       chart: { zoomType: 'xy', height: '40%' },
       title: { text: chartTitle },
@@ -1751,12 +1862,16 @@ async function loadLineChart(cell, menuId, params) {
         backgroundColor: '#FFFFFF'
       },
       xAxis: {
-        type: c_config['chart_type'] || 'linear',
-        title: { text: T[menuId]['Label X'], style: { color: '#0066CC' } }
+            type: c_config['chart_type'] || 'linear',
+            title: { text: T[menuId]['Label X'], style: { color: '#0066CC' } },
+            min: 1,                 // l’asse parte da 1
+            tickInterval: 1,        // tick solo su numeri interi
+            allowDecimals: false,   // nessun decimale
       },
       yAxis: [],
       series: []
     };
+    //=========================================================================
 
     // 5. Popolo assi e serie
     columns.forEach((col, idx) => {

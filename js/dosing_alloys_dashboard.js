@@ -359,7 +359,7 @@ const DrawDashboardChart = async (cell, menuId, params) => {
                 subtitle:'<span style=" margin-top: 5px; font-size: 15px; /*color: #FF5733;*/">'+TR['min'][DEFAULT_LANG]+'</span>',              
             },
 
-    
+   
 //GRAFICO CONSUMI PRIMA LINEA------------------       
             {
                 sync: {

@@ -1,0 +1,70 @@
+{
+    "debugEnabled": true,
+    "dbType": "SQLSERVER",
+    "connParams": {
+        "MYSQL": {
+            "host": "192.168.0.160",
+            "database": "report_master_pouring_0525",
+            "user": "movicon",
+            "password": "movicon",
+            "port": 3306
+        },
+        "SQLSERVER": {
+            "host": "HP-RIC\\SQLEXPRESS",
+            "database": "report_master_pouring_0525",
+            "user": "movicon",
+            "password": "movicon"
+        }
+    },
+    "menu": {
+        "table_configurator": true,
+        "dashboard": true,
+        "overview": false,
+        "pouring": true,
+        "inoculator": true,
+        "visinoc": true,
+        "furnace": true,
+        "pwt": false,
+        "analisys": false,
+        "dosage": false,
+        "transport": false,
+        "tracing": false,
+        "help": true,
+        "get_archive_models": true,
+        "get_alarms": true,
+       
+        "setup": true
+    },
+    "startingPage":"pouring_dashboard",
+    "dashboardType":"pouring_dashboard",
+    "dashboardRange_h":10,
+    "dashboardRefreshTime_s":5,
+    "supportedLanguages": ["en", "it", "es", "fr", "de", "tk", "pt"],
+    "defaultLanguage": "en",
+    "datePickerStartTime":"00:00",
+    "datePickerEndTime": "23:59",
+    "datePickerFormat": {
+        "default": "%d.%m.%Y %H:%i",
+        "en": "%Y.%m.%d %H:%i",
+        "it": "%d.%m.%Y %H:%i",
+        "es": "%d/%m/%Y %H:%i",
+        "fr": "%d.%m.%Y %H:%i",
+        "de": "%d.%m.%Y %H:%i",
+        "tk": "%Y-%m-%d %H:%i",
+        "pt": "%d/%m/%Y %H:%i"
+    },
+    "dateServerFormat": {
+        "default": "%Y-%m-%d %H:%i:%s",
+        "en": "%Y-%m-%d %H:%i:%s",
+        "it": "%Y-%m-%d %H:%i:%s",
+        "es": "%Y-%m-%d %H:%i:%s",
+        "fr": "%Y-%m-%d %H:%i:%s",
+        "de": "%Y-%m-%d %H:%i:%s",
+        "tk": "%Y-%m-%d %H:%i:%s",
+        "pt": "%Y-%m-%d %H:%i:%s"
+    },
+
+    "recordPerPage": 15, 
+    "pageSelectors":10,
+    "csvDelimiter":";"
+}

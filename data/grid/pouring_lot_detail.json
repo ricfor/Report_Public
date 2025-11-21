@@ -1,16 +1,17 @@
 {
   "columns": [
-    "start_moulding_date",
-    "end_moulding_date",
+    "Lot",
+    "modelcode",
+    "modeldescription",
     "start_pouring_date",
     "end_pouring_date",
+    "record_count",
+    "pouring_irontemperaturepyro_avg",
     "pouring_time_avg",
     "iron_capacity_avg",
     "inocdose_sum",
     "modelweight_sum",
-    "pouring_irontemperaturepyro_avg",
-    "cadence",
-    "record_count"
+    "cadence"
   ],
   "hidden": [
     false,
@@ -36,24 +37,27 @@
     "",
     "",
     "",
+    "",
     ""
   ],
   "widths": [
-    "100",
-    "100",
-    "100",
-    "100",
-    "100",
-    "100",
-    "100",
-    "100",
-    "100",
-    "100",
-    "100"
+    "80",
+    "150",
+    "150",
+    "150",
+    "150",
+    "120",
+    "120",
+    "120",
+    "120",
+    "120",
+    "120",
+    "120"
   ],
   "aligns": [
+    "left",
     "center",
-    "center",
+    "left",
     "center",
     "center",
     "center",
@@ -75,9 +79,11 @@
     "ro",
     "ro",
     "ro",
+    "ro",
     "ro"
   ],
   "sortings": [
+    "str",
     "str",
     "str",
     "str",

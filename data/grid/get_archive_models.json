@@ -17,11 +17,9 @@
     "PouringFinalControlTime",
     "PouringAxisXPosition",
     "PouringAxisYPosition",
-    "LpcFinalLevel",
     "PouringTemperatureMin",
     "PouringTemperatureMax",
-    "InoculationPerc",
-    "InoculationHopper"
+    "InoculationPerc"
   ],
   "hidden": [
     false,   
@@ -42,9 +40,7 @@
     false,   
     false,   
     false,   
-    false,   
-    false,   
-    false    
+    false  
   ],
   "headers": [
     "",
@@ -65,18 +61,14 @@
     "",
     "",
     "",
-    "",
-    "",
     ""
   ],
   "widths": [
-    "90",
+    "50",
+    "100",
     "150",
-    "150",
-    "200",
     "200",
     "100",
-    "120",
     "100",
     "100",
     "100",
@@ -111,16 +103,12 @@
     "center",
     "center",
     "center",
-    "center",
-    "center",
     "center"
   ],
   "types": [
     "ro",
     "ron",
     "ro",
-    "edn",
-    "edn",
     "edn",
     "edn",
     "edn",
@@ -143,8 +131,6 @@
     "",
     "str",
     "str",
-    "",
-    "",
     "",
     "",
     "",

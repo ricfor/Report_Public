@@ -1,0 +1,9 @@
+{ 
+"columns": [ "LocalCol", "cabinet_aqf_temperature", "water_inlet_flow", "water_inlet_temperature", "water_inlet_pressure", "water_emg_inlet_pressure", "water_inductor_flow", "water_inductor_temperature", "water_camisa_flow", "water_camisa_temperature", "water_brida_flow", "water_brida_temperature", "water_carcasa_flow", "water_carcasa_temperature" ], 
+"hidden": [ false, false, false, false, false, false, false, false, false, false, false, false, false, false ], 
+"headers": [ "", "", "", "", "", "", "", "", "", "", "", "", "", "" ], 
+"widths": [ "120", "100", "100", "100", "100", "100", "100", "100", "100", "100", "100", "100", "100", "100" ], 
+"aligns": [ "center", "center", "center", "center", "center", "center", "center", "center", "center", "center", "center", "center", "center", "center" ], 
+"types": [ "ro", "ro", "ro", "ro", "ro", "ro", "ro", "ro", "ro", "ro", "ro", "ro", "ro", "ro" ], 
+"sortings": [ "str", "str", "str", "str", "str", "str", "str", "str", "str", "str", "str", "str", "str", "str" ] 
+}

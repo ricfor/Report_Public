@@ -10,13 +10,15 @@
             "port": 3306
         },
         "SQLSERVER": {
-            "host": "HP-RIC\\SQLEXPRESS",
-            "database": "report_master_pouring_0525",
+            "host": "192.168.0.91\\SQLEXPRESS",
+            "database": "db240656_data",
             "user": "movicon",
             "password": "movicon"
         }
     },
     "menu": {
+        "setup": false,
+        "table_configurator": false,
         "dashboard": true,
         "overview": false,
         "pouring": true,
@@ -25,14 +27,14 @@
         "furnace": true,
         "pwt": false,
         "analisys": false,
-        "dosage": true,
+        "dosage": false,
         "transport": false,
         "tracing": false,
-        "help": true,
         "get_archive_models": true,
         "get_alarms": true,
-        "table_configurator": true
+        "help": false
     },
+
     "startingPage":"pouring_dashboard",
     "dashboardType":"pouring_dashboard",
     "dashboardRange_h":10,

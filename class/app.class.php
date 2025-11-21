@@ -52,35 +52,46 @@ class APP_Class{//inizializzazione della classe e dichiarazione dei parametri
 
 
 
+    public function getTranslations() {
+        $translations = [];
+        $this->connect();
+        $sql = "SELECT * FROM [dbo].[config_translations]";
 
-public function getTranslations() {
-    $translations = [];
-    $this->connect();
-    $sql = "SELECT *  FROM [dbo].[config_translations]";
-    $stmt = sqlsrv_query($this->conn, $sql);
-    if ($stmt === false) {
-        die(json_encode(sqlsrv_errors()));
-    }
+        $stmt = @sqlsrv_query($this->conn, $sql); // @ per evitare warning diretti
 
-    while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
-        // Converti ogni campo in UTF-8 valido
-        foreach ($row as $k => $v) {
-            if (is_string($v)) {
-                $row[$k] = mb_convert_encoding($v, 'UTF-8', 'auto');
-            }
+        if ($stmt === false) {
+            // Recupera errore SQL Server
+            $errors = sqlsrv_errors(SQLSRV_ERR_ERRORS);
+            $errorMsg = "[getTranslations] Errore SQL: " . json_encode($errors);
+
+            // Logga l’errore su file (inserisci il percorso che preferisci)
+            error_log($errorMsg, 3, __DIR__ . '/../error_app.log');
+
+            // Ritorna un oggetto vuoto ma senza interrompere l’esecuzione
+            $this->disconnect();
+            return [];
         }
 
-        $section = $row['section'];
-        $ref     = $row['reference'];
+        while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+            // Converti eventuali campi stringa in UTF-8
+            foreach ($row as $k => $v) {
+                if (is_string($v)) {
+                    $row[$k] = mb_convert_encoding($v, 'UTF-8', 'auto');
+                }
+            }
 
-        unset($row['section'], $row['reference']);
-        $translations[$section][$ref] = $row;
+            $section = $row['section'] ?? 'default';
+            $ref     = $row['reference'] ?? 'unknown';
+
+            unset($row['section'], $row['reference']);
+            $translations[$section][$ref] = $row;
+        }
+
+        sqlsrv_free_stmt($stmt);
+        $this->disconnect();
+
+        return $translations;
     }
-
-    sqlsrv_free_stmt($stmt);
-    $this->disconnect();
-    return $translations;
-}
 
 
 

@@ -1,5 +1,21 @@
 [
   {
+    "id": "setup",
+    "icon": "fas fa-screwdriver-wrench",
+    "items": [
+      {"id": "table_creation","icon": "fas fa-database"}
+    ]
+  },
+  {
+    "id": "table_configurator",
+    "icon": "fa-solid fa-cog",
+    "items": []
+  },
+
+
+
+  
+  {
     "id": "dashboard",
     "icon": "fa-solid fa-grip",
     "items": []
@@ -58,11 +74,6 @@
   {
     "id": "help",
     "icon": "fa-solid fa-question-circle",
-    "items": []
-  },
-  {
-    "id": "table_configurator",
-    "icon": "fa-solid fa-cog",
     "items": []
   }
 ]
